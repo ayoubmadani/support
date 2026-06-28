@@ -1,5 +1,6 @@
 import { useEffect, useState, useCallback } from 'react';
 import { api } from '../lib/api';
+import { useLang } from '../i18n/LangContext';
 
 function Avatar({ name }) {
   const initials = name?.split(' ').map(w => w[0]).join('').slice(0, 2).toUpperCase() || '?';
@@ -11,6 +12,7 @@ function Avatar({ name }) {
 }
 
 export default function UserPicker({ selected, onSelect }) {
+  const { t } = useLang();
   const [users, setUsers]  = useState([]);
   const [loading, setLoad] = useState(true);
   const [q, setQ]          = useState('');
@@ -38,19 +40,19 @@ export default function UserPicker({ selected, onSelect }) {
     : users;
 
   return (
-    <div className="bg-white rounded-2xl border border-gray-100 p-5">
-      <h2 className="text-sm font-semibold text-gray-900 mb-4">Select User</h2>
+    <div className="bg-white rounded-2xl border border-gray-100 p-4 sm:p-5">
+      <h2 className="text-sm font-semibold text-gray-900 mb-4">{t('selectUserTitle')}</h2>
 
       <div className="relative mb-3">
-        <svg className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400" fill="none" stroke="currentColor" strokeWidth={2} viewBox="0 0 24 24">
+        <svg className="absolute inset-s-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400" fill="none" stroke="currentColor" strokeWidth={2} viewBox="0 0 24 24">
           <path strokeLinecap="round" strokeLinejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
         </svg>
         <input
           type="search"
-          placeholder="Filter users…"
+          placeholder={t('filterUsers')}
           value={q}
           onChange={e => setQ(e.target.value)}
-          className="w-full pl-9 pr-4 py-2.5 rounded-xl border border-gray-200 text-sm focus:outline-none focus:border-[#6B21A8] focus:ring-1 focus:ring-[#6B21A8] transition-colors"
+          className="w-full ps-9 pe-4 py-2.5 rounded-xl border border-gray-200 text-sm focus:outline-none focus:border-[#6B21A8] focus:ring-1 focus:ring-[#6B21A8] transition-colors"
         />
       </div>
 
@@ -68,7 +70,7 @@ export default function UserPicker({ selected, onSelect }) {
         </div>
       ) : filtered.length === 0 ? (
         <p className="text-sm text-gray-400 italic text-center py-6">
-          {users.length === 0 ? 'No users in your list yet.' : 'No match found.'}
+          {users.length === 0 ? t('noUsersInList') : t('noMatch')}
         </p>
       ) : (
         <div className="space-y-0.5 max-h-72 overflow-y-auto">
@@ -80,7 +82,7 @@ export default function UserPicker({ selected, onSelect }) {
                 key={entry.id ?? u.id}
                 type="button"
                 onClick={() => onSelect(isSelected ? null : u)}
-                className={`flex items-center gap-3 w-full px-3 py-2.5 rounded-xl text-left transition-colors cursor-pointer ${
+                className={`flex items-center gap-3 w-full px-3 py-2.5 rounded-xl text-start transition-colors cursor-pointer ${
                   isSelected
                     ? 'bg-[#6B21A8]/10 border border-[#6B21A8]/20'
                     : 'hover:bg-gray-50 border border-transparent'

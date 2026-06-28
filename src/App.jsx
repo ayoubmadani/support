@@ -15,6 +15,7 @@ import MyUsers         from './page/dashboard/my-users';
 import TopUp           from './page/dashboard/topup';
 import AssignPlan      from './page/dashboard/plan';
 import BuyTheme        from './page/dashboard/theme';
+import Stores          from './page/dashboard/stores';
 import ProtectedRoute  from './components/ProtectedRoute';
 
 export default function App() {
@@ -44,6 +45,7 @@ export default function App() {
           <Route path="topup"      element={<TopUp />} />
           <Route path="plan"       element={<AssignPlan />} />
           <Route path="theme"      element={<BuyTheme />} />
+          <Route path="stores"     element={<Stores />} />
         </Route>
 
         <Route path="*" element={<Navigate to="/dashboard" replace />} />

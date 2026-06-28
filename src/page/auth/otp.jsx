@@ -1,18 +1,20 @@
 import { useState, useRef, useEffect } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
+import { useLang } from '../../i18n/LangContext';
 
 const BASE = import.meta.env.VITE_API_URL || 'http://localhost:7000';
 const LEN = 5;
 
 export default function Otp() {
+  const { t } = useLang();
   const navigate = useNavigate();
   const [params]  = useSearchParams();
   const email     = params.get('email') || '';
 
-  const [digits, setDigits] = useState(Array(LEN).fill(''));
+  const [digits, setDigits]   = useState(Array(LEN).fill(''));
   const [loading, setLoading] = useState(false);
-  const [error, setError]   = useState('');
-  const [resent, setResent] = useState(false);
+  const [error, setError]     = useState('');
+  const [resent, setResent]   = useState(false);
   const refs = useRef([]);
 
   useEffect(() => { refs.current[0]?.focus(); }, []);
@@ -84,14 +86,14 @@ export default function Otp() {
         </div>
       </div>
 
-      <h1 className="text-xl font-bold text-gray-900 text-center mb-1">Verify your email</h1>
+      <h1 className="text-xl font-bold text-gray-900 text-center mb-1">{t('verifyEmail')}</h1>
       <p className="text-sm text-gray-400 text-center mb-5">
-        Enter the 5-digit code sent to<br />
+        {t('enterCode')}<br />
         <span className="font-medium text-gray-600">{email}</span>
       </p>
 
-      {error && <div className="mb-4 p-3 bg-red-50 border border-red-100 text-red-600 text-xs font-medium rounded-xl text-center">{error}</div>}
-      {resent && <div className="mb-4 p-3 bg-emerald-50 border border-emerald-100 text-emerald-600 text-xs font-medium rounded-xl text-center">Code resent successfully</div>}
+      {error  && <div className="mb-4 p-3 bg-red-50 border border-red-100 text-red-600 text-xs font-medium rounded-xl text-center">{error}</div>}
+      {resent && <div className="mb-4 p-3 bg-emerald-50 border border-emerald-100 text-emerald-600 text-xs font-medium rounded-xl text-center">{t('codeResent')}</div>}
 
       <form onSubmit={handleSubmit} className="space-y-5">
         <div className="flex justify-center gap-2.5" dir="ltr" onPaste={handlePaste}>
@@ -114,7 +116,7 @@ export default function Otp() {
           className={`w-full py-2.5 rounded-xl font-semibold text-sm transition-all flex items-center justify-center gap-2 cursor-pointer
             ${isComplete && !loading ? 'bg-[#6B21A8] hover:bg-[#581c87] text-white' : 'bg-gray-100 text-gray-400 cursor-not-allowed'}`}>
           {loading && <svg className="w-4 h-4 animate-spin" fill="none" viewBox="0 0 24 24"><circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"/><path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v8H4z"/></svg>}
-          {loading ? 'Verifying…' : 'Verify'}
+          {loading ? t('verifying') : t('verify')}
         </button>
       </form>
 
@@ -124,9 +126,9 @@ export default function Otp() {
           <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" strokeWidth={2} viewBox="0 0 24 24">
             <path strokeLinecap="round" strokeLinejoin="round" d="M16.023 9.348h4.992v-.001M2.985 19.644v-4.992m0 0h4.992m-4.993 0l3.181 3.183a8.25 8.25 0 0013.803-3.7M4.031 9.865a8.25 8.25 0 0113.803-3.7l3.181 3.182m0-4.991v4.99" />
           </svg>
-          Resend code
+          {t('resendCode')}
         </button>
-        <Link to="/login" className="block text-xs text-gray-400 hover:text-gray-600">Back to login</Link>
+        <Link to="/login" className="block text-xs text-gray-400 hover:text-gray-600">{t('backToLogin')}</Link>
       </div>
     </>
   );

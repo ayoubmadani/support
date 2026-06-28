@@ -1,20 +1,22 @@
 import { useState } from 'react';
 import { api } from '../../lib/api';
 import UserPicker from '../../components/UserPicker';
+import { useLang } from '../../i18n/LangContext';
 
 function Toast({ msg, ok, onClose }) {
   return (
-    <div className={`fixed bottom-6 right-6 z-50 flex items-center gap-3 px-4 py-3 rounded-xl shadow-lg text-sm font-medium ${ok ? 'bg-emerald-600 text-white' : 'bg-red-600 text-white'}`}>
+    <div className={`fixed bottom-6 inset-e-6 z-50 flex items-center gap-3 px-4 py-3 rounded-xl shadow-lg text-sm font-medium ${ok ? 'bg-emerald-600 text-white' : 'bg-red-600 text-white'}`}>
       {ok
         ? <svg className="w-4 h-4 shrink-0" fill="none" stroke="currentColor" strokeWidth={2.5} viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" /></svg>
         : <svg className="w-4 h-4 shrink-0" fill="none" stroke="currentColor" strokeWidth={2.5} viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" /></svg>}
       {msg}
-      <button type="button" onClick={onClose} className="ml-1 opacity-70 hover:opacity-100">✕</button>
+      <button type="button" onClick={onClose} className="ms-1 opacity-70 hover:opacity-100">✕</button>
     </div>
   );
 }
 
 export default function TopUp() {
+  const { t } = useLang();
   const [selected, setSelected] = useState(null);
   const [amount, setAmount]     = useState('');
   const [loading, setLoading]   = useState(false);
@@ -36,16 +38,16 @@ export default function TopUp() {
   }
 
   return (
-    <div className="p-8">
+    <div className="p-4 sm:p-6 lg:p-8">
       <div className="mb-6">
-        <h1 className="text-2xl font-bold text-gray-900">Top Up Wallet</h1>
-        <p className="text-sm text-gray-500 mt-1">Transfer DZD from your wallet to a user's wallet</p>
+        <h1 className="text-xl sm:text-2xl font-bold text-gray-900">{t('topUpTitle')}</h1>
+        <p className="text-sm text-gray-500 mt-1">{t('topUpDesc')}</p>
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 max-w-3xl">
         <UserPicker selected={selected} onSelect={setSelected} />
 
-        <div className="bg-white rounded-2xl border border-gray-100 p-6">
+        <div className="bg-white rounded-2xl border border-gray-100 p-5 sm:p-6">
           <div className="flex items-start gap-4 mb-6">
             <div className="w-10 h-10 rounded-xl bg-[#6B21A8]/10 text-[#6B21A8] flex items-center justify-center shrink-0">
               <svg className="w-5 h-5" fill="none" stroke="currentColor" strokeWidth={2} viewBox="0 0 24 24">
@@ -53,8 +55,8 @@ export default function TopUp() {
               </svg>
             </div>
             <div>
-              <h3 className="font-semibold text-gray-900 text-sm">Transfer Amount</h3>
-              <p className="text-xs text-gray-400 mt-0.5">Amount is deducted from your wallet</p>
+              <h3 className="font-semibold text-gray-900 text-sm">{t('transferAmount')}</h3>
+              <p className="text-xs text-gray-400 mt-0.5">{t('deductedFromWallet')}</p>
             </div>
           </div>
 
@@ -75,11 +77,11 @@ export default function TopUp() {
 
           <form onSubmit={submit} className="space-y-4">
             <div>
-              <label className="block text-xs font-medium text-gray-500 mb-1.5">Amount (DZD)</label>
+              <label className="block text-xs font-medium text-gray-500 mb-1.5">{t('amountLabel')}</label>
               <input
                 type="number"
                 min="1"
-                placeholder="e.g. 500"
+                placeholder={t('amountPlaceholder')}
                 value={amount}
                 onChange={e => setAmount(e.target.value)}
                 disabled={!selected}
@@ -88,14 +90,14 @@ export default function TopUp() {
               />
             </div>
             {!selected && (
-              <p className="text-xs text-gray-400 italic">Select a user from the list to continue.</p>
+              <p className="text-xs text-gray-400 italic">{t('selectUserToContinue')}</p>
             )}
             <button
               type="submit"
               disabled={!selected || loading}
               className="w-full py-2.5 rounded-xl bg-[#6B21A8] hover:bg-[#581c87] text-white text-sm font-semibold transition-colors disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer"
             >
-              {loading ? 'Processing…' : 'Top Up'}
+              {loading ? t('processing') : t('topUpBtn')}
             </button>
           </form>
         </div>

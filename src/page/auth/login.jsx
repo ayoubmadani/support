@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
+import { useLang } from '../../i18n/LangContext';
 
 const BASE = import.meta.env.VITE_API_URL || 'http://localhost:7000';
 
@@ -13,11 +14,12 @@ const GoogleIcon = () => (
 );
 
 export default function Login() {
+  const { t } = useLang();
   const navigate = useNavigate();
   const [params] = useSearchParams();
   const [form, setForm]       = useState({ email: '', password: '' });
   const [loading, setLoading] = useState(false);
-  const [error, setError]     = useState(params.get('error') ? 'Authentication failed. Please try again.' : '');
+  const [error, setError]     = useState(params.get('error') ? t('authFailed') : '');
 
   function handleChange(e) {
     setForm(f => ({ ...f, [e.target.name]: e.target.value }));
@@ -50,8 +52,8 @@ export default function Login() {
 
   return (
     <>
-      <h1 className="text-xl font-bold text-gray-900 text-center mb-1">Welcome back</h1>
-      <p className="text-sm text-gray-400 text-center mb-5">Sign in to your account</p>
+      <h1 className="text-xl font-bold text-gray-900 text-center mb-1">{t('welcomeBack')}</h1>
+      <p className="text-sm text-gray-400 text-center mb-5">{t('signInToAccount')}</p>
 
       {error && <div className="mb-4 p-3 bg-red-50 border border-red-100 text-red-600 text-xs font-medium rounded-xl text-center">{error}</div>}
 
@@ -61,25 +63,25 @@ export default function Login() {
         onClick={() => { window.location.href = `${BASE}/auth/support/google`; }}
         className="w-full flex items-center justify-center gap-3 border border-gray-200 hover:border-gray-300 hover:bg-gray-50 text-gray-700 font-medium py-2.5 px-4 rounded-xl transition-all cursor-pointer text-sm mb-4"
       >
-        <GoogleIcon /> Continue with Google
+        <GoogleIcon /> {t('continueWithGoogle')}
       </button>
 
       <div className="flex items-center gap-3 mb-4">
         <div className="flex-1 h-px bg-gray-100" />
-        <span className="text-xs text-gray-400 uppercase tracking-widest">or</span>
+        <span className="text-xs text-gray-400 uppercase tracking-widest">{t('or')}</span>
         <div className="flex-1 h-px bg-gray-100" />
       </div>
 
       <form onSubmit={handleSubmit} className="space-y-3">
         <div>
-          <label className="block text-xs font-medium text-gray-500 mb-1.5">Email</label>
+          <label className="block text-xs font-medium text-gray-500 mb-1.5">{t('emailLabel')}</label>
           <input type="email" name="email" placeholder="you@example.com" value={form.email} onChange={handleChange} required
             className="w-full px-3.5 py-2.5 rounded-xl border border-gray-200 text-sm focus:outline-none focus:border-[#6B21A8] focus:ring-1 focus:ring-[#6B21A8] transition-colors" />
         </div>
         <div>
           <div className="flex items-center justify-between mb-1.5">
-            <label className="text-xs font-medium text-gray-500">Password</label>
-            <Link to="/auth/forgot-password" className="text-xs text-[#6B21A8] hover:underline">Forgot password?</Link>
+            <label className="text-xs font-medium text-gray-500">{t('passwordLabel')}</label>
+            <Link to="/auth/forgot-password" className="text-xs text-[#6B21A8] hover:underline">{t('forgotPassword')}</Link>
           </div>
           <input type="password" name="password" placeholder="••••••••" value={form.password} onChange={handleChange} required
             className="w-full px-3.5 py-2.5 rounded-xl border border-gray-200 text-sm focus:outline-none focus:border-[#6B21A8] focus:ring-1 focus:ring-[#6B21A8] transition-colors" />
@@ -87,13 +89,13 @@ export default function Login() {
         <button type="submit" disabled={loading}
           className="w-full py-2.5 rounded-xl bg-[#6B21A8] hover:bg-[#581c87] text-white font-semibold text-sm transition-colors disabled:opacity-60 cursor-pointer mt-1 flex items-center justify-center gap-2">
           {loading && <svg className="w-4 h-4 animate-spin" fill="none" viewBox="0 0 24 24"><circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"/><path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v8H4z"/></svg>}
-          {loading ? 'Signing in…' : 'Sign in'}
+          {loading ? t('signingIn') : t('signIn')}
         </button>
       </form>
 
       <p className="text-center text-xs text-gray-400 mt-5">
-        Don't have an account?{' '}
-        <Link to="/auth/register" className="text-[#6B21A8] font-semibold hover:underline">Sign up</Link>
+        {t('noAccount')}{' '}
+        <Link to="/auth/register" className="text-[#6B21A8] font-semibold hover:underline">{t('signUp')}</Link>
       </p>
     </>
   );

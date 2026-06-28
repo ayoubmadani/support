@@ -1,20 +1,22 @@
 import { useEffect, useState } from 'react';
 import { api } from '../../lib/api';
 import UserPicker from '../../components/UserPicker';
+import { useLang } from '../../i18n/LangContext';
 
 function Toast({ msg, ok, onClose }) {
   return (
-    <div className={`fixed bottom-6 right-6 z-50 flex items-center gap-3 px-4 py-3 rounded-xl shadow-lg text-sm font-medium ${ok ? 'bg-emerald-600 text-white' : 'bg-red-600 text-white'}`}>
+    <div className={`fixed bottom-6 inset-e-6 z-50 flex items-center gap-3 px-4 py-3 rounded-xl shadow-lg text-sm font-medium ${ok ? 'bg-emerald-600 text-white' : 'bg-red-600 text-white'}`}>
       {ok
         ? <svg className="w-4 h-4 shrink-0" fill="none" stroke="currentColor" strokeWidth={2.5} viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" /></svg>
         : <svg className="w-4 h-4 shrink-0" fill="none" stroke="currentColor" strokeWidth={2.5} viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" /></svg>}
       {msg}
-      <button type="button" onClick={onClose} className="ml-1 opacity-70 hover:opacity-100">✕</button>
+      <button type="button" onClick={onClose} className="ms-1 opacity-70 hover:opacity-100">✕</button>
     </div>
   );
 }
 
 export default function BuyTheme() {
+  const { t } = useLang();
   const [selected, setSelected] = useState(null);
   const [themes, setThemes]     = useState([]);
   const [themeId, setThemeId]   = useState('');
@@ -27,7 +29,7 @@ export default function BuyTheme() {
       .catch(() => {});
   }, []);
 
-  const selectedTheme = themes.find(t => t.id === themeId);
+  const selectedTheme = themes.find(th => th.id === themeId);
 
   async function submit(e) {
     e.preventDefault();
@@ -45,16 +47,16 @@ export default function BuyTheme() {
   }
 
   return (
-    <div className="p-8">
+    <div className="p-4 sm:p-6 lg:p-8">
       <div className="mb-6">
-        <h1 className="text-2xl font-bold text-gray-900">Buy Theme</h1>
-        <p className="text-sm text-gray-500 mt-1">Purchase a theme for a user — cost deducted from your wallet</p>
+        <h1 className="text-xl sm:text-2xl font-bold text-gray-900">{t('buyThemeTitle')}</h1>
+        <p className="text-sm text-gray-500 mt-1">{t('buyThemeDesc')}</p>
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 max-w-3xl">
         <UserPicker selected={selected} onSelect={setSelected} />
 
-        <div className="bg-white rounded-2xl border border-gray-100 p-6">
+        <div className="bg-white rounded-2xl border border-gray-100 p-5 sm:p-6">
           <div className="flex items-start gap-4 mb-6">
             <div className="w-10 h-10 rounded-xl bg-[#6B21A8]/10 text-[#6B21A8] flex items-center justify-center shrink-0">
               <svg className="w-5 h-5" fill="none" stroke="currentColor" strokeWidth={2} viewBox="0 0 24 24">
@@ -62,8 +64,8 @@ export default function BuyTheme() {
               </svg>
             </div>
             <div>
-              <h3 className="font-semibold text-gray-900 text-sm">Select Theme</h3>
-              <p className="text-xs text-gray-400 mt-0.5">Choose a theme to purchase for the user</p>
+              <h3 className="font-semibold text-gray-900 text-sm">{t('selectTheme')}</h3>
+              <p className="text-xs text-gray-400 mt-0.5">{t('selectThemeDesc')}</p>
             </div>
           </div>
 
@@ -84,18 +86,17 @@ export default function BuyTheme() {
 
           <form onSubmit={submit} className="space-y-4">
             <div>
-              <label className="block text-xs font-medium text-gray-500 mb-1.5">Theme</label>
+              <label className="block text-xs font-medium text-gray-500 mb-1.5">{t('themeLabel')}</label>
               <select
                 value={themeId}
                 onChange={e => setThemeId(e.target.value)}
-                disabled={!selected}
                 required
-                className="w-full px-3.5 py-2.5 rounded-xl border border-gray-200 text-sm focus:outline-none focus:border-[#6B21A8] focus:ring-1 focus:ring-[#6B21A8] transition-colors bg-white disabled:bg-gray-50"
+                className="w-full px-3.5 py-2.5 rounded-xl border border-gray-200 text-sm focus:outline-none focus:border-[#6B21A8] focus:ring-1 focus:ring-[#6B21A8] transition-colors bg-white"
               >
-                <option value="">— choose a theme —</option>
-                {themes.map(t => (
-                  <option key={t.id} value={t.id}>
-                    {t.name_en || t.name_ar} — {Number(t.price).toLocaleString()} DZD
+                <option value="">{t('chooseTheme')}</option>
+                {themes.map(th => (
+                  <option key={th.id} value={th.id}>
+                    {th.name_en || th.name_ar} — {Number(th.price).toLocaleString()} DZD
                   </option>
                 ))}
               </select>
@@ -103,13 +104,13 @@ export default function BuyTheme() {
 
             {selectedTheme && (
               <div className="flex items-center justify-between bg-gray-50 rounded-xl px-4 py-3">
-                <span className="text-xs text-gray-500">Cost from your wallet</span>
+                <span className="text-xs text-gray-500">{t('costFromWallet')}</span>
                 <span className="text-sm font-bold text-[#6B21A8]">{Number(selectedTheme.price).toLocaleString()} DZD</span>
               </div>
             )}
 
             {!selected && (
-              <p className="text-xs text-gray-400 italic">Select a user from the list to continue.</p>
+              <p className="text-xs text-gray-400 italic">{t('selectUserToContinue')}</p>
             )}
 
             <button
@@ -117,7 +118,7 @@ export default function BuyTheme() {
               disabled={!selected || !themeId || loading}
               className="w-full py-2.5 rounded-xl bg-[#6B21A8] hover:bg-[#581c87] text-white text-sm font-semibold transition-colors disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer"
             >
-              {loading ? 'Processing…' : 'Buy Theme'}
+              {loading ? t('processing') : t('buyThemeBtn')}
             </button>
           </form>
         </div>
