@@ -1,6 +1,7 @@
 import { useEffect, useState, useCallback } from 'react';
 import { api } from '../../lib/api';
 import { useLang } from '../../i18n/LangContext';
+import { getUserId } from '../../lib/auth';
 
 function Avatar({ name }) {
   const initials = name?.split(' ').map(w => w[0]).join('').slice(0, 2).toUpperCase() || '?';
@@ -57,7 +58,9 @@ export default function MyUsers() {
     setSearch(true);
     try {
       const data = await api.get(`/admin/users/search?q=${encodeURIComponent(val)}&limit=8`);
-      setResults(data.data ?? data.users ?? data ?? []);
+      const list = data.data ?? data.users ?? data ?? [];
+      const myId = getUserId();
+      setResults(list.filter(u => u.id !== myId));
       setOpen(true);
     } catch {
       setResults([]);

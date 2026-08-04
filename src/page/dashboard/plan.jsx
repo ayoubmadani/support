@@ -26,6 +26,10 @@ export default function AssignPlan() {
   const [toast, setToast]         = useState(null);
   const [currentSub, setCurrentSub] = useState(null);
   const [subLoading, setSubLoading] = useState(false);
+  const [couponCode, setCouponCode]       = useState('');
+  const [couponPreview, setCouponPreview] = useState(null);
+  const [couponError, setCouponError]     = useState('');
+  const [couponChecking, setCouponChecking] = useState(false);
 
   useEffect(() => {
     api.get('/plans?active=true')
@@ -58,6 +62,30 @@ export default function AssignPlan() {
   // هل الـ credit يغطي السعر كاملاً؟
   const isFreeUpgrade = !isDowngrade && newPrice != null && credit >= newPrice;
 
+  // معاينة كود الخصم — يُطبَّق على السعر بعد خصم الـ credit
+  useEffect(() => {
+    if (!couponCode.trim() || finalPrice == null || finalPrice <= 0) {
+      setCouponPreview(null); setCouponError('');
+      return;
+    }
+    const timer = setTimeout(async () => {
+      setCouponChecking(true);
+      setCouponError('');
+      try {
+        const res = await api.post('/coupons/validate', { code: couponCode.trim(), scope: 'plan', basePrice: finalPrice });
+        setCouponPreview(res);
+      } catch (err) {
+        setCouponPreview(null);
+        setCouponError(err.message);
+      } finally {
+        setCouponChecking(false);
+      }
+    }, 400);
+    return () => clearTimeout(timer);
+  }, [couponCode, finalPrice]);
+
+  const payable = couponPreview?.finalPrice ?? finalPrice;
+
   async function submit(e) {
     e.preventDefault();
     if (!selected || !planId) return;
@@ -65,9 +93,10 @@ export default function AssignPlan() {
     try {
       const body = { userId: selected.id, planId, interval };
       if (days) body.days = Number(days);
+      if (couponCode.trim()) body.couponCode = couponCode.trim();
       const res = await api.post('/support/users/plan', body);
       setToast({ msg: res.message ?? 'Plan assigned', ok: true });
-      setPlanId(''); setDays('');
+      setPlanId(''); setDays(''); setCouponCode(''); setCouponPreview(null);
       // أعد جلب الاشتراك الحالي بعد النجاح
       const d = await api.get(`/support/users/${selected.id}/subscription`).catch(() => null);
       setCurrentSub(d);
@@ -128,7 +157,11 @@ export default function AssignPlan() {
                 </svg>
                 <div className="text-xs text-blue-700">
                   <p className="font-medium">{t('currentPlan') || 'Current plan'}: {currentSub.planName}</p>
-                  <p>{t('remainingDays') || 'Remaining'}: {currentSub.remainingDays} {t('days') || 'days'} · {t('credit') || 'Credit'}: <span className="font-semibold">{currentSub.credit.toLocaleString()} DZD</span></p>
+                  {currentSub.isFree ? (
+                    <p>{t('freePlanNoExpiry')}</p>
+                  ) : (
+                    <p>{t('remainingDays') || 'Remaining'}: {currentSub.remainingDays} {t('days') || 'days'} · {t('credit') || 'Credit'}: <span className="font-semibold">{currentSub.credit.toLocaleString()} DZD</span></p>
+                  )}
                 </div>
               </div>
             ) : null
@@ -196,6 +229,23 @@ export default function AssignPlan() {
               />
             </div>
 
+            {/* كود الخصم */}
+            {finalPrice != null && finalPrice > 0 && (
+              <div>
+                <label className="block text-xs font-medium text-gray-500 mb-1.5">{t('couponCodeLabel')}</label>
+                <input
+                  type="text"
+                  placeholder={t('couponPlaceholder')}
+                  value={couponCode}
+                  onChange={e => setCouponCode(e.target.value)}
+                  className="w-full px-3.5 py-2.5 rounded-xl border border-gray-200 text-sm focus:outline-none focus:border-[#6B21A8] focus:ring-1 focus:ring-[#6B21A8] transition-colors uppercase"
+                />
+                {couponChecking && <p className="text-xs text-gray-400 mt-1">{t('checkingCoupon')}</p>}
+                {!couponChecking && couponError && <p className="text-xs text-red-500 mt-1">{couponError}</p>}
+                {!couponChecking && couponPreview && <p className="text-xs text-emerald-600 mt-1">{t('couponApplied')}</p>}
+              </div>
+            )}
+
             {/* ملخص السعر */}
             {finalPrice != null && (
               <div className="bg-gray-50 rounded-xl px-4 py-3 space-y-1.5">
@@ -212,9 +262,15 @@ export default function AssignPlan() {
                     <div className="border-t border-gray-200 pt-1.5" />
                   </>
                 )}
+                {couponPreview && (
+                  <div className="flex items-center justify-between">
+                    <span className="text-xs text-emerald-600">{t('discount')}</span>
+                    <span className="text-xs font-medium text-emerald-600">−{couponPreview.discountAmount.toLocaleString()} DZD</span>
+                  </div>
+                )}
                 <div className="flex items-center justify-between">
                   <span className="text-xs text-gray-500">{t('costFromWallet')}</span>
-                  <span className="text-sm font-bold text-[#6B21A8]">{finalPrice.toLocaleString()} DZD</span>
+                  <span className="text-sm font-bold text-[#6B21A8]">{payable.toLocaleString()} DZD</span>
                 </div>
               </div>
             )}

@@ -11,6 +11,16 @@ const translations = {
     buyTheme: 'Buy Theme',
     myStores: 'My Stores',
     signOut: 'Sign out',
+    accessDenied: "You don't have access to this dashboard",
+    accessDeniedDesc: 'Your account role does not allow access to the support dashboard. Contact an admin if you think this is a mistake.',
+
+    // Coupons
+    couponCodeLabel: 'Coupon code (optional)',
+    couponPlaceholder: 'Enter coupon code',
+    checkingCoupon: 'Checking coupon…',
+    couponApplied: 'Coupon applied',
+    discount: 'Discount',
+    freePlanNoExpiry: 'Free plan — no expiry',
 
     // Wallet widget
     myWallet: 'My Wallet',
@@ -163,12 +173,21 @@ const translations = {
     themeLabel: 'Theme',
     chooseTheme: '— choose a theme —',
     buyThemeBtn: 'Buy Theme',
+    orderSummary: 'Order Summary',
+    orderSummaryDesc: 'Review the user, theme and price before purchasing',
+    selectUserAndThemeToContinue: 'Select a user and a theme to continue.',
 
     // UserPicker
     selectUserTitle: 'Select User',
     filterUsers: 'Filter users…',
     noUsersInList: 'No users in your list yet.',
     noMatch: 'No match found.',
+
+    // ThemePicker
+    filterThemes: 'Filter themes or category…',
+    notPriced: 'Not priced',
+    noThemesFound: 'No themes found.',
+    uncategorized: 'Uncategorized',
   },
 
   ar: {
@@ -182,6 +201,15 @@ const translations = {
     buyTheme: 'شراء قالب',
     myStores: 'متاجري',
     signOut: 'تسجيل الخروج',
+    accessDenied: 'لا تملك صلاحية الوصول إلى هذه اللوحة',
+    accessDeniedDesc: 'دورك في الحساب لا يسمح بالوصول إلى لوحة الدعم. تواصل مع الإدارة إذا كنت تعتقد أن هذا خطأ.',
+
+    couponCodeLabel: 'كود الخصم (اختياري)',
+    couponPlaceholder: 'أدخل كود الخصم',
+    checkingCoupon: 'جارٍ التحقق من الكود…',
+    couponApplied: 'تم تطبيق كود الخصم',
+    discount: 'الخصم',
+    freePlanNoExpiry: 'خطة مجانية — بدون انتهاء',
 
     myWallet: 'محفظتي',
     addFunds: '+ إضافة رصيد',
@@ -320,11 +348,19 @@ const translations = {
     themeLabel: 'القالب',
     chooseTheme: '— اختر قالباً —',
     buyThemeBtn: 'شراء القالب',
+    orderSummary: 'ملخص الطلب',
+    orderSummaryDesc: 'راجع المستخدم والقالب والسعر قبل الشراء',
+    selectUserAndThemeToContinue: 'اختر مستخدماً وقالباً للمتابعة.',
 
     selectUserTitle: 'اختر مستخدماً',
     filterUsers: 'تصفية المستخدمين…',
     noUsersInList: 'لا يوجد مستخدمون في قائمتك بعد.',
     noMatch: 'لا توجد نتائج.',
+
+    filterThemes: 'تصفية القوالب أو الفئة…',
+    notPriced: 'غير مُسعّر',
+    noThemesFound: 'لا توجد قوالب.',
+    uncategorized: 'بدون تصنيف',
   },
 
   fr: {
@@ -338,6 +374,15 @@ const translations = {
     buyTheme: 'Acheter un thème',
     myStores: 'Mes boutiques',
     signOut: 'Déconnexion',
+    accessDenied: "Vous n'avez pas accès à ce tableau de bord",
+    accessDeniedDesc: "Le rôle de votre compte ne permet pas d'accéder au tableau de bord support. Contactez un administrateur si vous pensez qu'il s'agit d'une erreur.",
+
+    couponCodeLabel: 'Code promo (optionnel)',
+    couponPlaceholder: 'Entrez le code promo',
+    checkingCoupon: 'Vérification du code…',
+    couponApplied: 'Code promo appliqué',
+    discount: 'Réduction',
+    freePlanNoExpiry: 'Plan gratuit — sans expiration',
 
     myWallet: 'Mon portefeuille',
     addFunds: '+ Ajouter des fonds',
@@ -476,11 +521,19 @@ const translations = {
     themeLabel: 'Thème',
     chooseTheme: '— choisir un thème —',
     buyThemeBtn: 'Acheter le thème',
+    orderSummary: 'Résumé de la commande',
+    orderSummaryDesc: "Vérifiez l'utilisateur, le thème et le prix avant l'achat",
+    selectUserAndThemeToContinue: 'Sélectionnez un utilisateur et un thème pour continuer.',
 
     selectUserTitle: 'Sélectionner un utilisateur',
     filterUsers: 'Filtrer les utilisateurs…',
     noUsersInList: "Aucun utilisateur dans votre liste pour l'instant.",
     noMatch: 'Aucun résultat.',
+
+    filterThemes: 'Filtrer les thèmes ou la catégorie…',
+    notPriced: 'Non tarifé',
+    noThemesFound: 'Aucun thème trouvé.',
+    uncategorized: 'Sans catégorie',
   },
 };
 
